@@ -88,7 +88,7 @@ export function ToolSearch() {
                     <Icon className="h-5 w-5" />
                   </span>
                   {tool.available ? (
-                    <ArrowRight className="h-4 w-4 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-indigo-500 dark:text-slate-600" />
+                    <ArrowRight className="h-4 w-4 text-emerald-300 transition group-hover:translate-x-0.5 group-hover:text-emerald-400 dark:text-emerald-300 dark:group-hover:text-emerald-300" />
                   ) : (
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                       <Clock className="h-3 w-3" />

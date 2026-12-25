@@ -2,41 +2,9 @@ import Link from "next/link";
 import { ArrowRight, FileJson, Lock, Zap } from "lucide-react";
 import { ToolSearch } from "@/components/home/ToolSearch";
 
-const faqs = [
-  {
-    question: "Отправляется ли мой код на сервер при использовании DevFormatters?",
-    answer:
-      "Нет. Весь парсинг, форматирование и проверка выполняются прямо в браузере с помощью JavaScript и Web Workers. Всё, что вы вставляете или загружаете, не покидает ваше устройство.",
-  },
-  {
-    question: "DevFormatters бесплатен?",
-    answer:
-      "Да, каждый инструмент на сайте полностью бесплатен: без регистрации, серверных ограничений на размер файлов и скрытых платных функций.",
-  },
-  {
-    question: "Какие инструменты доступны прямо сейчас?",
-    answer:
-      "Уже работает JSON-форматтер и валидатор: форматирование, минимизация, диагностика ошибок с номером строки и столбца, сворачиваемые блоки кода. YAML, XML, конвертеры cURL и другие утилиты скоро появятся.",
-  },
-];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-};
-
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-indigo-50/70 via-white to-white dark:border-slate-900 dark:from-indigo-950/25 dark:via-slate-950 dark:to-slate-950">
         <div className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 lg:px-8 lg:py-24">
@@ -99,18 +67,6 @@ export default function HomePage() {
           <p className="mt-2 text-slate-600 dark:text-slate-400">Выберите инструмент для форматирования, проверки или преобразования данных.</p>
         </div>
         <ToolSearch />
-      </section>
-
-      <section className="mx-auto max-w-4xl px-4 pb-8 sm:px-6 lg:px-8">
-        <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Частые вопросы</h2>
-        <dl className="mt-6 divide-y divide-slate-200 dark:divide-slate-800">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="py-5">
-              <dt className="font-semibold text-slate-900 dark:text-white">{faq.question}</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{faq.answer}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </>
   );

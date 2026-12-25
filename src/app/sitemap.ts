@@ -12,8 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${siteConfig.url}/faq/`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...availableTools.map((tool) => ({
-      url: `${siteConfig.url}/${tool.slug}`,
+      url: `${siteConfig.url}/${tool.slug}/`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),

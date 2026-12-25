@@ -10,6 +10,11 @@ import {
 } from "@codemirror/language";
 import { forceLinting, linter, lintGutter, lintKeymap, type Diagnostic } from "@codemirror/lint";
 import { json } from "@codemirror/lang-json";
+import { yaml } from "@codemirror/lang-yaml";
+import { StreamLanguage } from "@codemirror/language";
+import { go } from "@codemirror/legacy-modes/mode/go";
+import { javascript } from "@codemirror/legacy-modes/mode/javascript";
+import { python } from "@codemirror/legacy-modes/mode/python";
 import { oneDark } from "@codemirror/theme-one-dark";
 import { Compartment, EditorState, StateEffect, StateField } from "@codemirror/state";
 import {
@@ -25,14 +30,34 @@ import {
 import { useEffect, useRef } from "react";
 import type { JsonError } from "@/lib/json/format";
 
+export type EditorLanguage = "json" | "yaml" | "javascript" | "python" | "go" | "plain";
+
 export interface CodeEditorProps {
   value: string;
   onChange?: (value: string) => void;
   readOnly?: boolean;
   dark?: boolean;
   error?: JsonError | null;
+  language?: EditorLanguage;
   ariaLabel: string;
   onViewReady?: (view: EditorView) => void;
+}
+
+function languageExtension(language: EditorLanguage) {
+  switch (language) {
+    case "yaml":
+      return yaml();
+    case "javascript":
+      return StreamLanguage.define(javascript);
+    case "python":
+      return StreamLanguage.define(python);
+    case "go":
+      return StreamLanguage.define(go);
+    case "plain":
+      return [];
+    default:
+      return json();
+  }
 }
 
 const setErrorRange = StateEffect.define<JsonError | null>();
@@ -88,6 +113,7 @@ export function CodeEditor({
   readOnly = false,
   dark = false,
   error = null,
+  language = "json",
   ariaLabel,
   onViewReady,
 }: CodeEditorProps) {
@@ -134,7 +160,7 @@ export function CodeEditor({
           lintExtension,
           lintGutter(),
           readOnlyCompartment.current.of(EditorState.readOnly.of(readOnly)),
-          json(),
+          languageExtension(language),
           keymap.of([...defaultKeymap, ...historyKeymap, ...foldKeymap, ...lintKeymap, indentWithTab]),
           EditorView.lineWrapping,
           EditorView.contentAttributes.of({ "aria-label": ariaLabel }),
@@ -196,5 +222,5 @@ export function CodeEditor({
     }
   }, [error]);
 
-  return <div ref={containerRef} className="h-full min-h-[320px] w-full lg:min-h-[440px]" />;
+  return <div ref={containerRef} className="h-full w-full" />;
 }
